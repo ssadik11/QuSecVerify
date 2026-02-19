@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  qusecverify:
+    build: .
+    container_name: qusecverify-main
+    volumes:
+      - ./benchmarks:/app/benchmarks
+      - ./results:/app/results
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - Z3_SOLVER_PATH=/usr/local/bin/z3
+      - CVC5_SOLVER_PATH=/usr/local/bin/cvc5
+      - QUANTUM_BACKEND=aer_simulator
+    networks:
+      - qusecverify-network
+    command: python quSecverify.py
+
+  smt-verifier:
+    build: .
+    container_name: qusecverify-smt
+    volumes:
+      - ./results:/app/results
+      - ./logs:/app/logs
+    environment:
+      - MODULE=smt_verification
+    networks:
+      - qusecverify-network
+    command: python -m modules.smt_verification.verifier
+
+  mutation-tester:
+    build: .
+    container_name: qusecverify-mutation
+    volumes:
+      - ./results:/app/results
+      - ./logs:/app/logs
+    environment:
+      - MODULE=mutation_testing
+    networks:
+      - qusecverify-network
+    command: python -m modules.mutation_testing.engine
+
+  statistical-tester:
+    build: .
+    container_name: qusecverify-statistical
+    volumes:
+      - ./results:/app/results
+      - ./logs:/app/logs
+    environment:
+      - MODULE=statistical_testing
+      - SHOTS=10000
+    networks:
+      - qusecverify-network
+    command: python -m modules.statistical_testing.analyzer
+
+networks:
+  qusecverify-network:
+    driver: bridge

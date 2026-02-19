@@ -1,0 +1,59 @@
+# QuSecVerify Configuration File
+
+log_level: INFO
+output_dir: results
+log_dir: logs
+temp_dir: temp
+
+# SMT-Based Formal Verification Settings
+smt:
+  solver: z3  # Options: z3, cvc5
+  timeout: 300  # seconds
+  max_qubits: 30
+  enable_optimizations: true
+
+# Security-Aware Mutation Testing Settings
+mutation:
+  operators:
+    # Category 1: Initialization Faults
+    - corrupted_state_prep
+    
+    # Category 2: Gate Substitutions
+    - gate_substitution
+    
+    # Category 3: Parametric Deviations
+    - parameter_perturbation
+    
+    # Category 4: Topological Faults
+    - qubit_swap
+    
+    # Category 5: Structural Mutations
+    - gate_deletion
+    - gate_insertion
+    
+    # Category 6: Measurement Faults
+    - basis_change
+    - measurement_timing
+  
+  max_mutants_per_operator: 10
+  filter_equivalent: true
+  parallel_execution: true
+
+# Statistical Assertion Testing Settings
+statistical:
+  shots: 10000
+  significance_level: 0.05  # Alpha for hypothesis testing
+  confidence_level: 0.99
+  backend: aer_simulator  # Options: aer_simulator, qasm_simulator
+  enable_ancilla_assertions: true
+
+# QRAM Translation Settings
+qram:
+  optimize: true
+  preserve_comments: false
+
+# Report Generation Settings
+report:
+  format: html  # Options: html, json, pdf
+  include_graphs: true
+  verbose: true

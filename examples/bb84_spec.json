@@ -1,0 +1,50 @@
+{
+  "statistical_tests": [
+    {
+      "name": "key_agreement_distribution",
+      "type": "chi_square",
+      "expected_distribution": {
+        "00": 0.5,
+        "11": 0.5
+      },
+      "description": "Verify that Alice and Bob generate matching keys"
+    },
+    {
+      "name": "error_rate_honest",
+      "type": "assertion",
+      "assertion_type": "correlation",
+      "target_qubits": [0, 1],
+      "threshold": 0.98,
+      "description": "Error rate should be below 2% in honest scenario"
+    },
+    {
+      "name": "eavesdropping_detection",
+      "type": "assertion",
+      "assertion_type": "entanglement",
+      "target_qubits": [0, 1, 2],
+      "threshold": 0.11,
+      "description": "Error rate should exceed 11% when eavesdropper present"
+    }
+  ],
+  
+  "properties": [
+    {
+      "name": "correctness",
+      "type": "functional",
+      "specification": "matching_bases_agreement",
+      "description": "When Alice and Bob use matching measurement bases, their bits should agree with probability > 98%"
+    },
+    {
+      "name": "security",
+      "type": "security",
+      "specification": "intercept_resend_detection",
+      "description": "An intercept-resend eavesdropping attack should induce an error rate above 11%"
+    },
+    {
+      "name": "key_generation_rate",
+      "type": "performance",
+      "specification": "key_rate_bound",
+      "description": "Observed key generation rate should match theoretical bounds"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Quantum Computing Frameworks
+qiskit==0.45.3
+qiskit-aer==0.13.1
+cirq==1.3.0
+pennylane==0.33.0
+
+# SMT Solvers and Symbolic Computation
+z3-solver==4.12.1.0
+pysmt==0.9.5
+sympy==1.12
+
+# Numerical and Scientific Computing
+numpy==1.24.3
+scipy==1.11.4
+pandas==2.1.4
+
+# Statistical Testing
+statsmodels==0.14.1
+
+# Machine Learning (for Q-SVM case study)
+scikit-learn==1.3.2
+
+# Visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+
+# Utilities
+pyyaml==6.0.1
+colorlog==6.8.0
+tqdm==4.66.1
+click==8.1.7
+pytest==7.4.3
+pytest-cov==4.1.0
+jinja2==3.1.2
+
+# Code Analysis
+astunparse==1.6.3
