@@ -298,8 +298,8 @@ If you use QuSecVerify in your research, please cite:
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/qusecverify/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/qusecverify/discussions)
+- **Issues**: [GitHub Issues](https://github.com/ssadik11/qusecverify/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/ssadik11/qusecverify/discussions)
 - **Email**: support@qusecverify.org
 
 ## 🙏 Acknowledgments
